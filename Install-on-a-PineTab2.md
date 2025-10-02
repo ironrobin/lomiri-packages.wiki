@@ -17,8 +17,10 @@ The PineTab2 is a cool little linux tablet from Pine64. It's not very powerful, 
     ```
 8. Trust my gpg key:
 ```
-pacman-key --recv-keys 6ED02751500A833A
-pacman-key --lsign-key 6ED02751500A833A
+sudo pacman-key --recv-keys 6ED02751500A833A
+sudo pacman-key --lsign-key 6ED02751500A833A
 ```
 9. Sync repos `pacman -Sy`
+10. Install lomiri packages:
+    1. `sudo pacman -S lomiri lomiri-session`
 
