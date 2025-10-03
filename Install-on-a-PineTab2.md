@@ -20,7 +20,7 @@ The PineTab2 is a cool little linux tablet from Pine64. It's not very powerful, 
 sudo pacman-key --recv-keys 6ED02751500A833A
 sudo pacman-key --lsign-key 6ED02751500A833A
 ```
-9. Sync repos `pacman -Sy`
+9. Sync repos `sudo pacman -Sy`
 10. We need a DM, install LightDM:
     1. `sudo pacman -S --needed lightdm lightdm-gtk-greeter xorg-server xorg-xrandr mesa`
     2. `sudo systemctl enable lightdm`
