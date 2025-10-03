@@ -24,4 +24,24 @@ sudo pacman-key --lsign-key 6ED02751500A833A
 10. We need a DM, install LightDM:
     1. `sudo pacman -S --needed lightdm lightdm-gtk-greeter xorg-server xorg-xrandr mesa`
     1. `sudo systemctl enable lightdm`
+```
+#!/bin/sh
+# Minimal LightDM greeter setup: rotate screen + disable touch
 
+# Use the greeter's X session
+export DISPLAY=${DISPLAY:-:0}
+export XAUTHORITY=${XAUTHORITY:-/run/lightdm/root/:0}
+
+# Rotate the primary/first connected output to landscape (right)
+OUT="$(xrandr --query | awk '/ connected primary/{print $1; exit} / connected/{print $1; exit}')"
+[ -n "$OUT" ] && xrandr --output "$OUT" --rotate right || true
+
+# Disable touchscreen (prefer the Goodix *pointer* device)
+if command -v xinput >/dev/null 2>&1; then
+  TID="$(xinput list --id-only 'pointer:Goodix Capacitive TouchScreen' 2>/dev/null || true)"
+  [ -z "$TID" ] && TID="$(xinput list | awk -F'[\t ]+id=|\\[' '/pointer/ && /[Tt]ouch/ {print $2; exit}')"
+  [ -n "$TID" ] && xinput --disable "$TID" || true
+fi
+
+exit 0
+```
