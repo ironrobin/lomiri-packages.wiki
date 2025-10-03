@@ -23,7 +23,13 @@ sudo pacman-key --lsign-key 6ED02751500A833A
 9. Sync repos `pacman -Sy`
 10. We need a DM, install LightDM:
     1. `sudo pacman -S --needed lightdm lightdm-gtk-greeter xorg-server xorg-xrandr mesa`
-    1. `sudo systemctl enable lightdm`
+    2. `sudo systemctl enable lightdm`
+In `/etc/lightdm/lightdm.conf:`
+```
+[Seat:*]
+greeter-setup-script=/usr/local/bin/greeter-setup.sh
+```
+In `/usr/local/bin/greeter-setup.sh`
 ```
 #!/bin/sh
 # Minimal LightDM greeter setup: rotate screen + disable touch
