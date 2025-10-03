@@ -21,6 +21,7 @@ sudo pacman-key --recv-keys 6ED02751500A833A
 sudo pacman-key --lsign-key 6ED02751500A833A
 ```
 9. Sync repos `pacman -Sy`
-10. Install lomiri packages:
-    1. `sudo pacman -S lomiri lomiri-session`
+10. We need a DM, install LightDM:
+    1. `sudo pacman -S --needed lightdm lightdm-gtk-greeter xorg-server xorg-xrandr mesa`
+    1. `sudo systemctl enable lightdm`
 
