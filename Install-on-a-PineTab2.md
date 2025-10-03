@@ -24,7 +24,8 @@ sudo pacman-key --lsign-key 6ED02751500A833A
 10. We need a DM, install LightDM:
     1. `sudo pacman -S --needed lightdm lightdm-gtk-greeter xorg-server xorg-xrandr mesa`
     2. `sudo systemctl enable lightdm`
-In `/etc/lightdm/lightdm.conf:`
+
+11. In `/etc/lightdm/lightdm.conf:`
 ```
 [Seat:*]
 greeter-setup-script=/usr/local/bin/greeter-setup.sh
