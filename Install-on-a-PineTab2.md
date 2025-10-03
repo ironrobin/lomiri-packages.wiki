@@ -44,7 +44,7 @@ export XAUTHORITY=${XAUTHORITY:-/run/lightdm/root/:0}
 OUT="$(xrandr --query | awk '/ connected primary/{print $1; exit} / connected/{print $1; exit}')"
 [ -n "$OUT" ] && xrandr --output "$OUT" --rotate right || true
 
-# Disable touchscreen (prefer the Goodix *pointer* device)
+# My screen is broken, so disable touchscreen (prefer the Goodix *pointer* device)
 if command -v xinput >/dev/null 2>&1; then
   TID="$(xinput list --id-only 'pointer:Goodix Capacitive TouchScreen' 2>/dev/null || true)"
   [ -z "$TID" ] && TID="$(xinput list | awk -F'[\t ]+id=|\\[' '/pointer/ && /[Tt]ouch/ {print $2; exit}')"
