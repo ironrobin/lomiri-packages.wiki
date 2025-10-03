@@ -28,6 +28,7 @@ sudo pacman-key --lsign-key 6ED02751500A833A
 11. In `/etc/lightdm/lightdm.conf:`
 ```
 [Seat:*]
+greeter-session=lightdm-gtk-greeter
 greeter-setup-script=/usr/local/bin/greeter-setup.sh
 ```
 In `/usr/local/bin/greeter-setup.sh`
