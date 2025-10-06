@@ -53,5 +53,6 @@ exit 0
 14. Enable Indicators
 `systemctl --user enable --now lomiri-indicator-network ayatana-indicator-bluetooth lomiri-indicator-datetime ayatana-indicator-messages ayatana-indicator-display ayatana-indicator-power ayatana-indicator-session ayatana-indicator-sound`
 `sudo systemctl enable --now repowerd`
+
 Enjoy!
 
