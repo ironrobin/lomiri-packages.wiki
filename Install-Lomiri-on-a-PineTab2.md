@@ -51,6 +51,6 @@ exit 0
 13. Install indicators
 `sudo pacman -S --needed lomiri-indicator-network ayatana-indicator-bluetooth ayatana-indicator-datetime ayatana-indicator-display ayatana-indicator-power ayatana-indicator-session ayatana-indicator-sound libayatana-common repowerd`
 14. Enable Indicators
-`systemctl --user enable --now lomiri-indicator-network ayatana-indicator-bluetooth lomiri-indicator-datetime ayatana-indicator-display ayatana-indicator-power ayatana-indicator-session ayatana-indicator-sound`
+`systemctl --user enable --now lomiri-indicator-network ayatana-indicator-bluetooth lomiri-indicator-datetime ayatana-indicator-messages ayatana-indicator-display ayatana-indicator-power ayatana-indicator-session ayatana-indicator-sound`
 `sudo systemctl enable --now repowerd`
 
