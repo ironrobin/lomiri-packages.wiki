@@ -9,7 +9,7 @@ The PineTab2 is a cool little linux tablet from Pine64. Since Lomiri is a lightw
 5. Connect to the internet:
     1. `nmtui`
 7. In pacman.conf:
-    1. uncomment line: `#ParallelDownloads = 5` -> `ParallelDownloads = 5`
+    1. uncomment line: `#ParallelDownloads = 5` -> `ParallelDownloads = 4`
     2. add my repo
     ```
     [ironrobin-lomiri]
