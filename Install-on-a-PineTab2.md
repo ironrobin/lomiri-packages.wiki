@@ -46,3 +46,11 @@ OUT="$(xrandr --query | awk '/ connected primary/{print $1; exit} / connected/{p
 
 exit 0
 ```
+12. Install Lomiri
+`sudo pacman -S --needed lomiri lomiri-session`
+13. Install indicators
+`sudo pacman -S --needed lomiri-indicator-network ayatana-indicator-bluetooth ayatana-indicator-datetime ayatana-indicator-display ayatana-indicator-power ayatana-indicator-session ayatana-indicator-sound libayatana-common repowerd`
+14. Enable Indicators
+`systemctl --user enable --now lomiri-indicator-network ayatana-indicator-bluetooth lomiri-indicator-datetime ayatana-indicator-display ayatana-indicator-power ayatana-indicator-session ayatana-indicator-sound`
+`sudo systemctl enable --now repowerd`
+
