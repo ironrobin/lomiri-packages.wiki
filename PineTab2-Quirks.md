@@ -20,3 +20,8 @@ in /etc/pacman.conf:
 PKGEXT='.pkg.tar'
 SRCEXT='.src.tar'
 ```
+Enable wayland for electron apps (e.g., VS Code)
+```
+[alex@archlinux ~]$ cat ~/.config/environment.d/30-electron-ozone-wayland.conf
+ELECTRON_OZONE_PLATFORM_HINT=auto
+```
